@@ -3,10 +3,11 @@
 
 This project focuses on analyzing an e-commerce sales dataset using **SQL** to uncover valuable business insights. Through a series of structured queries, we explore sales performance, profitability, product rankings, seasonal trends, and customer purchasing behavior.The goal is to demonstrate the power of **SQL for data analytics** and generate actionable insights that can help businesses make data-driven decisions.
 
-📁 Project Structure
---------------------
+## 📁 Project Structure
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   ├── Data analytics project.ipynb   # Jupyter notebook (optional Python connection/analysis)  ├── sql_code.sql                    # All SQL queries and analysis  └── README.md                       # Project documentation   `
+    ├── Data analytics project.ipynb   # Optional Jupyter notebook (Python + visualizations)
+    ├── sql_code.sql                   # SQL queries and analysis scripts
+    └── README.md                      # Project documentation (this file)
 
 🛠️ Tools & Technologies
 ------------------------
@@ -87,13 +88,29 @@ Here’s a summary of the types of analysis included:
 📊 Sample Query Examples
 ------------------------
 
-**1️⃣ - Top 10 Profit-Generating Products:**
+### 🏆 Top 10 Profit-Generating Products
+    SELECT TOP 10 [Product ID], SUM([Total Profit]) AS profit
+    FROM orders_data
+    GROUP BY [Product ID]
+    ORDER BY profit DESC;
 
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   SELECT TOP 10 [Product ID], SUM([Total Profit]) AS profit  FROM orders_data  GROUP BY [Product ID]  ORDER BY profit DESC;   `
+### 📈 Month-over-Month Sales Growth (2022 vs 2023)
+    WITH cte AS (
+      SELECT 
+        YEAR([Order Date]) AS order_year,
+        MONTH([Order Date]) AS order_month,
+        SUM(quantity * Unit_selling_price) AS sales
+      FROM orders_data
+      GROUP BY YEAR([Order Date]), MONTH([Order Date])
+    )
+    SELECT 
+      order_month,
+      ROUND(SUM(CASE WHEN order_year = 2022 THEN sales ELSE 0 END), 2) AS sales_2022,
+      ROUND(SUM(CASE WHEN order_year = 2023 THEN sales ELSE 0 END), 2) AS sales_2023
+    FROM cte
+    GROUP BY order_month
+    ORDER BY order_month;
 
-**2️⃣ - Month-over-Month Sales Growth (2022 vs 2023):**
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   WITH cte AS (    SELECT       YEAR([Order Date]) AS order_year,      MONTH([Order Date]) AS order_month,      SUM(quantity * Unit_selling_price) AS sales    FROM orders_data    GROUP BY YEAR([Order Date]), MONTH([Order Date])  )  SELECT     order_month,    ROUND(SUM(CASE WHEN order_year = 2022 THEN sales ELSE 0 END), 2) AS sales_2022,    ROUND(SUM(CASE WHEN order_year = 2023 THEN sales ELSE 0 END), 2) AS sales_2023  FROM cte  GROUP BY order_month  ORDER BY order_month;   `
 
 📊 Results & Outcomes
 ---------------------
